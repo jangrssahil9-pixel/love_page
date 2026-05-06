@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret ❤️</title>
+
+<!-- 💌 Romantic Font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #ff4d6d);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  overflow: hidden;
+  padding: 15px;
+}
+
+/* Login Box */
+#loginBox {
+  background: rgba(255,255,255,0.15);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 350px;
+}
+
+/* Main Content */
+#main {
+  display: none;
+  max-width: 95%;
+}
+
+/* 💬 Main Message (Bold + Glow) */
+#message {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d;
+}
+
+/* 💌 Shayari Romantic Font */
+#shayari {
+  font-family: 'Great Vibes', cursive;
+  font-size: 22px;
+  line-height: 1.8;
+  color: #ffe4ec;
+  text-shadow: 0 0 8px rgba(255,255,255,0.7);
+}
+
+/* Button */
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: none;
+  background: #ff1e56;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ❤️ Heart Animation */
+.heart {
+  position: absolute;
+  color: #ff1e56;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* 📱 Extra small devices */
+@media (max-width: 480px) {
+  #shayari {
+    font-size: 20px;
+  }
+  #message {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginBox">
+  <h2>🔐 Enter Password</h2>
+  <input type="password" id="password" style="padding:8px;border-radius:10px;border:none;width:80%;"><br><br>
+  <button onclick="checkPassword()">Enter</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<div id="main">
+  <div id="message"></div>
+  <p id="shayari"></p>
+  <button id="nextBtn" style="display:none;" onclick="goNext()">Mera Naam Kya Hai ❤️</button>
+</div>
+
+<script>
+const correctPassword = "sunidhi";
+
+// ❤️ hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+function checkPassword() {
+  let input = document.getElementById("password").value;
+
+  if (input === correctPassword) {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("main").style.display = "block";
+
+    document.getElementById("message").innerText =
+      "Maine aap ke liye shayari likhi hai… sirf aap ke liye 💖";
+
+    setTimeout(startShayari, 5000);
+  } else {
+    document.getElementById("error").innerText = "Galat password 😅";
+  }
+}
+
+// Shayari typing
+const text = `
+Mujhe to bas tu chaiye ❤️
+Na tujhse behtar chaiye ❤️
+Na tere jaisa chaiye ❤️
+Mujhe to sirf tu chaiye ❤️
+
+Tujhse mohabbat karna hai galat,
+Toh mujhe uss ki saza chaiye ❤️
+
+Par haan...
+Uss saza ke baad bhi,
+Mujhe sirf tu hi chaiye ❤️
+
+Manzoor hai mujhe logon ki
+Bhali buri baatein sunna,
+Par un sab ke baad bhi,
+Mujhe sirf tu chaiye ❤️
+
+Har pal, har lamha, har waqt...
+Mujhe bas tu chaiye ❤️
+`;
+
+let i = 0;
+
+function startShayari() {
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("shayari").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 35);
+    } else {
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+  }
+  typeWriter();
+}
+
+function goNext() {
+  window.location.href = "preview.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Like You Sunidhi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  padding: 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 95%;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Heading */
+h1 {
+  font-size: 26px;
+  animation: pulse 1.5s infinite;
+}
+
+/* Shayari */
+#shayari {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.7;
+  padding: 0 10px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* 📱 Extra small devices */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+  #shayari {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💖 I Like You Sunidhi 💖</h1>
+  <p id="shayari"></p>
+</div>
+
+<script>
+// Shayari text
+const text = `
+Shayad abhi aap mujhe nahi jaante… ❤️
+par itna zaroor kehna chahunga ki main koi aam insaan nahi hoon aapki life ke liye ✨
+
+Thoda sa intezaar kijiye… ⏳
+bahut jald aapko pata chal jaayega ki main kaun hoon 🙂💫
+
+Agar aap chahein, to mujhe yahan reply kar sakte hain 💌
+nobadyjangra087@gmail.com
+`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("shayari").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 35);
+  }
+}
+typeWriter();
+
+// ❤️ Floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 18 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 350);
+</script>
+
+</body>
+</html>
